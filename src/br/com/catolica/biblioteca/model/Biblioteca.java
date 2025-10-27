@@ -27,8 +27,10 @@ public class Biblioteca implements IBiblioteca {
             return null;
         }
         for (int i = 0; i < this.acervo.length; i++){
-            if (this.acervo[i].getCodigo().equals(codigoLivro)){
-                return this.acervo[i];
+            if (this.acervo[i] != null){
+                if (this.acervo[i].getCodigo().equals(codigoLivro)){
+                    return this.acervo[i];
+                }
             }
         }
         System.out.println("Livro Não Encontrado");
@@ -37,8 +39,15 @@ public class Biblioteca implements IBiblioteca {
 
     @Override
     public boolean inserir(Livro livro) {
+        if (!livro.getDisponibilidade().equals(EnumDisponiblidadeLivro.DISPONIVEL)){
+            return false;
+        }
         for (int i = 0; i < this.acervo.length; i++){
-            if (this.acervo[i] == null){
+            if (this.acervo[i] != null){
+                if (this.acervo[i].getCodigo().equals(livro.getCodigo())) {
+                    return false;
+                }
+            }else if (this.acervo[i] == null){
                 this.acervo[i] = livro;
                 quantidadeLivrosInseridos++;
                 return true;
@@ -54,10 +63,12 @@ public class Biblioteca implements IBiblioteca {
             return false;
         }
         for (int i = 0; i < this.acervo.length; i++){
-            if (this.acervo[i].getCodigo().equals(codigoLivro) && this.acervo[i].getDisponibilidade().equals(EnumDisponiblidadeLivro.DISPONIVEL)){
-                this.acervo[i] = null;
-                quantidadeLivrosInseridos--;
-                return true;
+            if (this.acervo[i] != null){
+                if (this.acervo[i].getCodigo().equals(codigoLivro) && this.acervo[i].getDisponibilidade().equals(EnumDisponiblidadeLivro.DISPONIVEL)){
+                    this.acervo[i] = null;
+                    quantidadeLivrosInseridos--;
+                    return true;
+                }
             }
         }
         System.out.println("Livro não encontrado!");
@@ -73,9 +84,11 @@ public class Biblioteca implements IBiblioteca {
         }
         Livro armazenarLivro = null;
         for (int i = 0; i < this.acervo.length; i++){
-            if (this.acervo[i].getCodigo().equals(codigoLivro) && this.acervo[i].getDisponibilidade().equals(EnumDisponiblidadeLivro.DISPONIVEL)){
-                this.acervo[i].setDisponibilidade(EnumDisponiblidadeLivro.EMPRESTADO);
-                armazenarLivro = this.acervo[i];
+            if (this.acervo[i] != null){
+                if (this.acervo[i].getCodigo().equals(codigoLivro) && this.acervo[i].getDisponibilidade().equals(EnumDisponiblidadeLivro.DISPONIVEL)){
+                    this.acervo[i].setDisponibilidade(EnumDisponiblidadeLivro.EMPRESTADO);
+                    armazenarLivro = this.acervo[i];
+                }
             }
         }
         if (armazenarLivro != null){
@@ -98,11 +111,13 @@ public class Biblioteca implements IBiblioteca {
             return false;
         }
         for (int i = 0; i < this.emprestimos.length; i++){
-            if (this.emprestimos[i].getCodigo().equals(codigoLivro)){
-                this.emprestimos[i].setDisponibilidade(EnumDisponiblidadeLivro.DISPONIVEL);
-                this.emprestimos[i] = null;
-                quantidadeEmprestimosRealizados--;
-                return true;
+            if (this.emprestimos[i] != null){
+                if (this.emprestimos[i].getCodigo().equals(codigoLivro)){
+                    this.emprestimos[i].setDisponibilidade(EnumDisponiblidadeLivro.DISPONIVEL);
+                    this.emprestimos[i] = null;
+                    quantidadeEmprestimosRealizados--;
+                    return true;
+                }
             }
         }
         System.out.println("Livro não encontrado!");
@@ -117,9 +132,11 @@ public class Biblioteca implements IBiblioteca {
         }
         Livro armazenarLivro = null;
         for (int i = 0; i < this.acervo.length; i++){
-            if (this.acervo[i].getCodigo().equals(codigoLivro) && this.acervo[i].getDisponibilidade().equals(EnumDisponiblidadeLivro.DISPONIVEL)){
-                this.acervo[i].setDisponibilidade(EnumDisponiblidadeLivro.RESERVADO);
-                armazenarLivro = this.acervo[i];
+            if (this.acervo[i] != null){
+                if (this.acervo[i].getCodigo().equals(codigoLivro) && this.acervo[i].getDisponibilidade().equals(EnumDisponiblidadeLivro.DISPONIVEL)){
+                    this.acervo[i].setDisponibilidade(EnumDisponiblidadeLivro.RESERVADO);
+                    armazenarLivro = this.acervo[i];
+                }
             }
         }
         if (armazenarLivro != null){
@@ -142,8 +159,10 @@ public class Biblioteca implements IBiblioteca {
             return null;
         }
         for (int i = 0; i < this.acervo.length; i++){
-            if (this.acervo[i].getCodigo().equals(codigoLivro)){
-                return this.acervo[i].getDisponibilidade();
+            if (this.acervo[i] != null){
+                if (this.acervo[i].getCodigo().equals(codigoLivro)){
+                    return this.acervo[i].getDisponibilidade();
+                }
             }
         }
         System.out.println("Livro não encontrado!");
